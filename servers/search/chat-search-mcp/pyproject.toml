@@ -1,0 +1,12 @@
+[project]
+name = "chat-search-mcp"
+version = "0.1.0"
+description = "MCP server that indexes and searches past Kilo conversations"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.9.1",
+    "numpy>=2.0.0,<3.0.0",
+    "sentence-transformers>=3.0.0,<4.0.0",
+    "transformers>=4.50.0,<4.58.0",
+    "torch>=2.4.0,<2.7.0",
+]

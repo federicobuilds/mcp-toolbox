@@ -1,0 +1,15 @@
+[project]
+name = "ats-mcp"
+version = "1.0.0"
+description = "Jobscan-grade ATS resume and cover letter scanning over MCP"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]>=1.9.1",
+    "requests",
+    "beautifulsoup4",
+    "python-docx",
+    "pypdf",
+    "duckduckgo-search",
+    "python-dotenv"
+]

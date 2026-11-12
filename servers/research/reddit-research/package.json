@@ -1,0 +1,12 @@
+{
+  "name": "reddit-research-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test_server.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.57.0"
+  }
+}

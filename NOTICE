@@ -1,0 +1,12 @@
+MCP Toolbox
+
+ATS MCP originated as a local fork of Sakshee5/JobApply-MCP-Server.
+This distribution uses the maintained scoring engine and replaces the
+inherited company-search, letter-writing and prompt implementations.
+
+Resumake MCP implements JSON Resume to LaTeX conversion. The adapted
+JSON Resume schema retains the JSON Resume MIT notice in
+servers/career/resumake-mcp/schema/LICENSE. The optional Awesome CV
+(LPPL-1.3c), Deedy Resume (Apache-2.0) and McDowell CV (MIT) class files
+are external dependencies. Users install those classes separately.
+The associated upstream projects are linked in the server README.
