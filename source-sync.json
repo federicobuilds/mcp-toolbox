@@ -40,9 +40,10 @@
     {
       "target": "servers/search/chat-search-mcp/pyproject.toml",
       "source": "chat-search-mcp/pyproject.toml",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "f42950f2ff6b4920caa4ab378984bb2bff98aae458e70187248618b90182f78b",
-      "target_sha256": "f42950f2ff6b4920caa4ab378984bb2bff98aae458e70187248618b90182f78b"
+      "target_sha256": "ec4a9bbc3ab42ad549365a4c4e7482e16fdfd1d1d9f6f33cf7c8e59589185a3f",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/search/chat-search-mcp/server.py",
@@ -98,7 +99,8 @@
       "source": "dsh-chat-search-mcp/pyproject.toml",
       "mode": "reviewed-variant",
       "source_sha256": "2537d3698a89fa9a42a2b43929dc22217ec54626a057c343b4f6de5bd115745a",
-      "target_sha256": "fd9c4c87f228e33d10411b4377382042ee66f278bacd58833c919732c9b98e19"
+      "target_sha256": "e8d99f2950f02d47cb8c0606f597972bd9d2af69d505705e35fa81bc77dda31f",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/search/dsh-chat-search-mcp/server.py",
@@ -131,9 +133,10 @@
     {
       "target": "servers/search/dsh-chat-search-mcp/uv.lock",
       "source": "dsh-chat-search-mcp/uv.lock",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "cdb9ddbf41b66780d69f8fa13abef33b42ed4ea41c403330cd8ce62e3e78f70c",
-      "target_sha256": "cdb9ddbf41b66780d69f8fa13abef33b42ed4ea41c403330cd8ce62e3e78f70c"
+      "target_sha256": "f26b82ae35ef90e95d2ed26ede39dae799e099e39f6905d95f815191d3bb3df9",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/career/resume-search/.gitignore",
@@ -166,9 +169,10 @@
     {
       "target": "servers/career/resume-search/pyproject.toml",
       "source": "resume-search/pyproject.toml",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "b4b97f0f931214edff0f331b16475e1ee694645af741eb8d5f37312a2b8198f3",
-      "target_sha256": "b4b97f0f931214edff0f331b16475e1ee694645af741eb8d5f37312a2b8198f3"
+      "target_sha256": "eb6d02db56ff5d43018fe9475de719c6828665fa0f2422f8d7f60bd0df7d060f",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/career/resume-search/server.py",
@@ -250,9 +254,10 @@
     {
       "target": "servers/career/ats-mcp/pyproject.toml",
       "source": "JobApply-MCP-Server/pyproject.toml",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "6d58fa8206be09b11276349f2a3762132b0641112de46e4b58249a2e23d88b78",
-      "target_sha256": "6d58fa8206be09b11276349f2a3762132b0641112de46e4b58249a2e23d88b78"
+      "target_sha256": "6435f418850f13f937f2000b97010fa75ca8880cfa943a94db18e83f7d330f4e",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/career/ats-mcp/requirements.txt",
@@ -264,9 +269,10 @@
     {
       "target": "servers/career/ats-mcp/uv.lock",
       "source": "JobApply-MCP-Server/uv.lock",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "c21f2319984251c58e63096debe8ff842340d5ebf912bd0a32694aaad21d541f",
-      "target_sha256": "c21f2319984251c58e63096debe8ff842340d5ebf912bd0a32694aaad21d541f"
+      "target_sha256": "4c654abb792975a7eabc40ff304cb1f2d069a33797b40f2858ad1c53ef9c6e1d",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/career/resumake-mcp/.gitignore",
@@ -404,9 +410,10 @@
     {
       "target": "servers/visualization/visualize-mcp/pyproject.toml",
       "source": "visualize-mcp/pyproject.toml",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "c9dc7fc5a4aa1f8eeb18fd1d9acd3452e43d421ca8fe3927a5a36a9a60a3950f",
-      "target_sha256": "c9dc7fc5a4aa1f8eeb18fd1d9acd3452e43d421ca8fe3927a5a36a9a60a3950f"
+      "target_sha256": "52127f1eb6c36e2b524b13121aa3cca318dd6e0d5f11483efd40d0c92103b6c1",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/visualization/visualize-mcp/server.py",
@@ -425,9 +432,10 @@
     {
       "target": "servers/visualization/visualize-mcp/uv.lock",
       "source": "visualize-mcp/uv.lock",
-      "mode": "mirror",
+      "mode": "reviewed-variant",
       "source_sha256": "1f91ce6475290ab6232c2342777dfadf23f1baf7b28091c9b212cdfcd6ec5a14",
-      "target_sha256": "1f91ce6475290ab6232c2342777dfadf23f1baf7b28091c9b212cdfcd6ec5a14"
+      "target_sha256": "7960af1f1e77e56effd4cd620170ed7deadd409fbe5d2ba11b0c408eebe4ad82",
+      "reason": "Repository compatibility fix: bound FastMCP SDK to MCP 1.x; local maintained source retains its original dependency declaration."
     },
     {
       "target": "servers/research/reddit-research/fixture.html",

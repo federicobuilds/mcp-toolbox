@@ -194,7 +194,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mcp", extras = ["cli"], specifier = ">=1.9.1" },
+    { name = "mcp", extras = ["cli"], specifier = ">=1.9.1,<2" },
     { name = "numpy", specifier = ">=2.0.0,<3.0.0" },
     { name = "sentence-transformers", specifier = ">=3.0.0,<4.0.0" },
     { name = "torch", specifier = ">=2.4.0,<2.7.0" },

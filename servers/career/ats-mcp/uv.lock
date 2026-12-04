@@ -43,7 +43,7 @@ dependencies = [
 requires-dist = [
     { name = "beautifulsoup4" },
     { name = "duckduckgo-search" },
-    { name = "mcp", extras = ["cli"], specifier = ">=1.9.1" },
+    { name = "mcp", extras = ["cli"], specifier = ">=1.9.1,<2" },
     { name = "pypdf" },
     { name = "python-docx" },
     { name = "python-dotenv" },

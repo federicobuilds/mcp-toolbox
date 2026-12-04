@@ -21,3 +21,7 @@ After changing a registration, reconnect its MCP server in Codex and verify its
 tool catalog, then a scoped read. Keep server processes and tool outputs on
 stdio: logging belongs on stderr. Do not run both the original registration and
 a duplicate plugin entry for the same server.
+
+FastMCP servers require MCP Python SDK 1.x (`mcp[cli]>=1.9.1,<2`).
+The upper bound preserves the `mcp.server.fastmcp` API used by this source.
+The lockfiles retain their existing resolved SDK versions.

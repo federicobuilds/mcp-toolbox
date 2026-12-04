@@ -678,4 +678,4 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mcp", extras = ["cli"], specifier = ">=1.9.1" }]
+requires-dist = [{ name = "mcp", extras = ["cli"], specifier = ">=1.9.1,<2" }]
