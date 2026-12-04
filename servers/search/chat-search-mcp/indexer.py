@@ -44,10 +44,36 @@ _SAY_ROLE_MAP = {
 }
 
 
+def _keep_wal_sidecars(conn: sqlite3.Connection) -> None:
+    """Let sandboxed readers open the WAL index after the last writer exits."""
+    conn.setconfig(sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, True)
+
+
 def _get_db() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH))
-    conn.execute("PRAGMA journal_mode=WAL")
+    try:
+        _keep_wal_sidecars(conn)
+        conn.execute("PRAGMA journal_mode=WAL")
+        return conn
+    except BaseException:
+        conn.close()
+        raise
+
+
+def _get_read_db() -> sqlite3.Connection:
+    conn = sqlite3.connect(DB_PATH.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        has_tables = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='conversations'"
+        ).fetchone() is not None
+        if not has_tables or "say_type" not in [
+            row[1] for row in conn.execute("PRAGMA table_info(messages)").fetchall()
+        ]:
+            raise RuntimeError("Chat search index schema is missing or outdated; run rebuild_index explicitly.")
+    except Exception:
+        conn.close()
+        raise
     return conn
 
 
@@ -453,8 +479,7 @@ def search(
     Uses AND matching first. Falls back to OR if AND yields fewer than max_results.
     Returns one result per conversation with best-ranked excerpt.
     """
-    ensure_index()
-    conn = _get_db()
+    conn = _get_read_db()
 
     results = _search_inner(conn, query, max_results, role, say_type, before, after, use_or=False)
 
@@ -556,8 +581,7 @@ def _search_inner(
 
 def recent(n: int = 10, before: str | None = None, after: str | None = None) -> list[dict]:
     """Return the n most recent conversations by indexed last_updated timestamp."""
-    ensure_index()
-    conn = _get_db()
+    conn = _get_read_db()
 
     filters = []
     params: list = []
@@ -602,8 +626,7 @@ def recent(n: int = 10, before: str | None = None, after: str | None = None) -> 
 
 def read_conversation(folder_id: str, offset: int = 0, limit: int = 20, max_chars: int = 2000) -> dict:
     """Read messages from a specific conversation with character budget control."""
-    ensure_index()
-    conn = _get_db()
+    conn = _get_read_db()
 
     total_row = conn.execute(
         "SELECT message_count FROM conversations WHERE folder_id = ?", (folder_id,)

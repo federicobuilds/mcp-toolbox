@@ -1,7 +1,7 @@
 [project]
 name = "dsh-chat-search-mcp"
 version = "0.1.0"
-description = "MCP server that indexes and searches past DSH conversations (DSH session store only)"
+description = "MCP server that indexes and searches past DSH conversations (DSH and optional local Codex history)"
 requires-python = ">=3.12"
 dependencies = [
     "mcp[cli]>=1.9.1",

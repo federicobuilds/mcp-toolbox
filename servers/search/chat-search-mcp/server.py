@@ -130,14 +130,14 @@ def semantic_search(
     NOTE: If no results, run update_embeddings first.
     """
     t0 = time.time()
-    logger.info("semantic_search: ensuring index...")
-    indexer.ensure_index()
-    conn = indexer._get_db()
+    conn = indexer._get_read_db()
     logger.info("semantic_search: index ready in %.1fs, running vector search...", time.time() - t0)
     t1 = time.time()
-    results = embedder.semantic_search(conn, query, max_results)
+    try:
+        results = embedder.semantic_search(conn, query, max_results)
+    finally:
+        conn.close()
     logger.info("semantic_search: vector search done in %.1fs, %d results", time.time() - t1, len(results))
-    conn.close()
     logger.info("semantic_search: total time %.1fs", time.time() - t0)
 
     if not results:

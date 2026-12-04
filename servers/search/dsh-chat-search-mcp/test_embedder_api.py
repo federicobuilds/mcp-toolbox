@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-with patch.dict(os.environ, {'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
+with patch.dict(os.environ, {'CHAT_SEARCH_CODEX_ENABLED': '0', 'CHAT_SEARCH_EMBED_INDEX_PROFILE': '/nonexistent/synthetic-profile.json', 'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
                             'DSH_SESSIONS_DIR': '/nonexistent/synthetic-sessions',
                             'CHAT_SEARCH_EMBED_INDEX_PROFILE': '/nonexistent/synthetic-profile.json'}):
     import indexer
@@ -46,7 +46,7 @@ class EmbeddingTests(unittest.TestCase):
     def add_message(self, mid, folder, text, vector=None):
         self.conn.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?, ?, ?)',
                           (mid, folder, mid, 'user', 'text', str(mid), text))
-        self.conn.execute('INSERT OR IGNORE INTO conversations VALUES (?, ?, ?, ?, ?)',
+        self.conn.execute('INSERT OR IGNORE INTO conversations(folder_id,first_user_message,message_count,last_updated,file_mtime) VALUES (?, ?, ?, ?, ?)',
                           (folder, folder, 1, str(mid), 1.0))
         if vector is not None:
             embedder.ensure_embeddings_table(self.conn)
@@ -178,6 +178,13 @@ class EmbeddingTests(unittest.TestCase):
                                  [(folder, f'message {mid}', round(sim, 4)) for folder, (sim, mid) in ranked[:top_k]])
         self.assertEqual(sizes, [2, 2, 1, 2, 2, 1] * 4)
         self.assertEqual(fetches, [(2, 2), (2, 2), (2, 1), (2, 0)] * 8)
+
+    def test_source_selection_happens_before_top_k_ranking(self):
+        self.add_message(1, 'dsh-a', 'dsh top match', [1, 0, 0, 0])
+        self.add_message(2, 'codex:a', 'codex lower match', [0, 1, 0, 0])
+        with patch.object(embedder, 'encode_single', return_value=np.array([1, 0, 0, 0], dtype=np.float32)):
+            result = embedder.semantic_search(self.conn, 'synthetic', max_results=1, eligible_folders={'codex:a'})
+        self.assertEqual([r['folder_id'] for r in result], ['codex:a'])
 
     def test_all_vectors_checked_before_query(self):
         self.add_message(1, 'a', 'valid', [1, 0, 0, 0])

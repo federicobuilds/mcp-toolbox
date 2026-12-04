@@ -9,6 +9,7 @@ Schema is byte-compatible with the original chat-search-mcp (conversations/messa
 so server.py and embedder.py are unchanged.
 """
 import json
+import codex_source
 import os
 import re
 import sqlite3
@@ -25,10 +26,16 @@ ZSTD_BIN = os.environ.get("ZSTD_BIN", "zstd")
 ZSTD_MAGIC = 0xFD2FB528
 
 
+def _keep_wal_sidecars(conn: sqlite3.Connection) -> None:
+    """Let sandboxed readers open the WAL index after the last writer exits."""
+    conn.setconfig(sqlite3.SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, True)
+
+
 def _get_db() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH))
     try:
+        _keep_wal_sidecars(conn)
         conn.execute("PRAGMA journal_mode=WAL")
         return conn
     except BaseException:
@@ -43,6 +50,9 @@ def _get_read_db() -> sqlite3.Connection:
         names = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if ({'conversations', 'messages', 'messages_fts', 'index_state'} <= names
                 and conn.execute('SELECT build_complete FROM index_state WHERE singleton = 1').fetchone() == (1,)):
+            policy = codex_source.exclusions()
+            conn.create_function('chat_visible', 3, lambda sid, title, project: int(not codex_source.excluded(
+                'codex' if sid.startswith('codex:') else 'dsh', sid.removeprefix('codex:'), title or '', project or '', policy)))
             return conn
         conn.close()
     except sqlite3.Error as exc:
@@ -87,6 +97,13 @@ def _ensure_tables(conn: sqlite3.Connection) -> None:
             END""")
     for statement in statements:
         conn.execute(statement)
+    columns = {r[1] for r in conn.execute('PRAGMA table_info(conversations)')}
+    for name, declaration in {'source': "TEXT NOT NULL DEFAULT 'dsh'", 'original_id': 'TEXT',
+                              'project': 'TEXT', 'archived': 'INTEGER NOT NULL DEFAULT 0'}.items():
+        if name not in columns:
+            conn.execute(f'ALTER TABLE conversations ADD COLUMN {name} {declaration}')
+    conn.execute("UPDATE conversations SET original_id=folder_id WHERE original_id IS NULL")
+
 
 
 
@@ -229,7 +246,9 @@ def _index_dsh_session(conn: sqlite3.Connection, session_id: str, log: Path, mti
         elif et == "user/message":
             if not isinstance(data.get("source"), dict) or not isinstance(data["source"].get("kind"), str) or not isinstance(data.get("content"), (str, list)):
                 raise ValueError("invalid user message")
-            if data.get("source", {}).get("kind") != "user":
+            # A native focused successor carries its opening context as a
+            # reorganization user message. Other synthetic messages remain excluded.
+            if data["source"]["kind"] not in {"user", "reorganization"}:
                 continue
             text = _text_of(data.get("content"))
             if text.strip():
@@ -255,6 +274,10 @@ def _index_dsh_session(conn: sqlite3.Connection, session_id: str, log: Path, mti
             text = _text_of(msg.get("content"))
             if text.strip():
                 messages.append({"text": text[:20000], "ts": ts, "role": "tool", "say_type": "tool_output" if not msg.get("isError") else "tool"})
+    return _store_messages(conn, session_id, messages, title, mtime, {'project': header.get('cwd')})
+
+
+def _store_messages(conn, session_id, messages, title, mtime, metadata):
     new_rows = [(i, m["role"], m["say_type"], m["ts"], m["text"]) for i, m in enumerate(messages)]
     new_keys = set(new_rows)
     old_rows = conn.execute(
@@ -279,12 +302,53 @@ def _index_dsh_session(conn: sqlite3.Connection, session_id: str, log: Path, mti
         )
     else:
         conn.execute("DELETE FROM conversations WHERE folder_id = ?", (session_id,))
+    conn.execute('UPDATE conversations SET source=?, original_id=?, project=?, archived=? WHERE folder_id=?',
+                 (metadata.get('source', 'dsh'), metadata.get('original_id', session_id),
+                  metadata.get('project'), metadata.get('archived', 0), session_id))
     return len(messages)
+
+
+def _inventory(source=None):
+    if source not in {None, 'dsh', 'codex'}:
+        raise ValueError('source must be dsh or codex')
+    if source == 'codex':
+        return codex_source.inventory()
+    live, present, failures = _iter_sessions()
+    if source is None and codex_source.ENABLED:
+        extra, codex_present, codex_failures = codex_source.inventory()
+        live.update(extra)
+        failures.extend(codex_failures)
+        if not codex_present:
+            failures.append({'session': None, 'reason': 'Codex catalog missing'})
+    return live, present, failures
+
+
+def _filter_private_dsh(conn, live):
+    policy = codex_source.exclusions()
+    known = {r[0]: (r[1] or '', r[2] or '') for r in conn.execute('SELECT folder_id,first_user_message,project FROM conversations')}
+    return {sid: entry for sid, entry in live.items() if sid.startswith('codex:') or not codex_source.excluded('dsh', sid, *known.get(sid, ('', '')), policy)}
+
+
+def _index_session(conn, sid, entry):
+    log, stamp, *metadata = entry
+    if sid.startswith('codex:'):
+        details = metadata[0]
+        messages = codex_source.read(log, details['original_id'])
+        return _store_messages(conn, sid, messages, details['title'], stamp, details)
+    previous = conn.execute('SELECT first_user_message,project FROM conversations WHERE folder_id=?', (sid,)).fetchone()
+    if codex_source.excluded('dsh', sid, *(previous or ('', ''))):
+        return 0
+    return _index_dsh_session(conn, sid, log, stamp)
+
+
+def _selected(sid, source):
+    kind = 'codex' if sid.startswith('codex:') else 'dsh'
+    return kind == source if source else (kind == 'dsh' or codex_source.ENABLED)
 
 
 def rebuild_index() -> int:
     """Rebuild all indexed sessions and clear vectors atomically."""
-    live, present, failures = _iter_sessions()
+    live, present, failures = _inventory()
     if not present or failures:
         raise RuntimeError('Session inventory missing or incomplete; rebuild refused')
     conn = _get_db()
@@ -292,12 +356,18 @@ def rebuild_index() -> int:
         conn.execute('BEGIN IMMEDIATE')
         try:
             _ensure_tables(conn)
+            live = _filter_private_dsh(conn, live)
             conn.execute('UPDATE index_state SET generation = generation + 1, build_complete = 0 WHERE singleton = 1')
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embeddings'").fetchone():
-                conn.execute('DELETE FROM embeddings')
-            conn.execute('DELETE FROM messages')
-            conn.execute('DELETE FROM conversations')
-            count = sum(_index_dsh_session(conn, sid, log, mtime) for sid, (log, mtime) in live.items())
+                for row in conn.execute('SELECT DISTINCT folder_id FROM embeddings').fetchall():
+                    if _selected(row[0], None):
+                        conn.execute('DELETE FROM embeddings WHERE folder_id=?', (row[0],))
+            # A rebuild clears only configured sources, preserving a disabled source.
+            ids = [r[0] for r in conn.execute('SELECT folder_id FROM conversations') if _selected(r[0], None)]
+            for sid in ids:
+                conn.execute('DELETE FROM messages WHERE folder_id=?', (sid,))
+                conn.execute('DELETE FROM conversations WHERE folder_id=?', (sid,))
+            count = sum(_index_session(conn, sid, entry) for sid, entry in live.items())
             conn.execute('UPDATE index_state SET build_complete = 1 WHERE singleton = 1')
             conn.commit()
             return count
@@ -308,31 +378,36 @@ def rebuild_index() -> int:
         conn.close()
 
 
-def update_index() -> dict:
+def update_index(source=None) -> dict:
     """Incremental update: only sessions whose log mtime changed are re-indexed."""
     conn = _get_db()
     stats = {"added": 0, "updated": 0, "removed": 0, "unchanged": 0, "failed": 0, "failures": [], "coverage": "incomplete"}
     try:
         conn.execute('BEGIN IMMEDIATE')
         _ensure_tables(conn)
+        previous_complete = conn.execute('SELECT build_complete FROM index_state WHERE singleton=1').fetchone()[0]
         conn.execute('UPDATE index_state SET build_complete = 0 WHERE singleton = 1')
         conn.commit()
-        existing = {r[0]: r[1] for r in conn.execute("SELECT folder_id, file_mtime FROM conversations")}
-        has_items = bool(existing) or bool(conn.execute('SELECT 1 FROM messages LIMIT 1').fetchone())
+        existing = {r[0]: r[1] for r in conn.execute("SELECT folder_id, file_mtime FROM conversations") if _selected(r[0], source)}
+        has_items = bool(existing)
         has_embeddings = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embeddings'").fetchone()
-        if has_embeddings:
-            has_items = has_items or bool(conn.execute('SELECT 1 FROM embeddings LIMIT 1').fetchone())
-        live, present, failures = _iter_sessions()
+        if source is None:
+            has_items = has_items or bool(conn.execute('SELECT 1 FROM messages LIMIT 1').fetchone())
+            if has_embeddings:
+                has_items = has_items or bool(conn.execute('SELECT 1 FROM embeddings LIMIT 1').fetchone())
+        live, present, failures = _inventory(source)
+        live = _filter_private_dsh(conn, live)
         stats['failures'].extend(failures)
         if not live and has_items and not failures:
             stats['failures'].append({'session': None, 'reason': 'missing store' if not present else 'purge guard: empty inventory'})
-        for sid, (log, mtime) in live.items():
+        for sid, entry in live.items():
+            log, mtime = entry[:2]
             if sid in existing and existing[sid] == mtime:
                 stats['unchanged'] += 1
                 continue
             try:
                 conn.execute('BEGIN IMMEDIATE')
-                count = _index_dsh_session(conn, sid, log, mtime)
+                count = _index_session(conn, sid, entry)
                 conn.commit()
                 if count:
                     stats['updated' if sid in existing else 'added'] += 1
@@ -348,7 +423,7 @@ def update_index() -> dict:
                     conn.execute('DELETE FROM messages WHERE folder_id = ?', (sid,))
                     stats['removed'] += conn.execute('DELETE FROM conversations WHERE folder_id = ?', (sid,)).rowcount
         stats['failed'] = len(stats['failures'])
-        if not stats['failed']:
+        if not stats['failed'] and (source is None or previous_complete):
             conn.execute('UPDATE index_state SET build_complete = 1 WHERE singleton = 1')
             stats['coverage'] = 'current'
         conn.commit()
@@ -411,6 +486,7 @@ def search(
     say_type: str | None = None,
     before: str | None = None,
     after: str | None = None,
+    source: str | None = None,
 ) -> list[dict]:
     """FTS5 keyword search, grouped by conversation.
 
@@ -420,10 +496,10 @@ def search(
     conn = _get_read_db()
 
     try:
-        results = _search_inner(conn, query, max_results, role, say_type, before, after, use_or=False)
+        results = _search_inner(conn, query, max_results, role, say_type, before, after, use_or=False, source=source)
 
         if len(results) < max_results:
-            or_results = _search_inner(conn, query, max_results, role, say_type, before, after, use_or=True)
+            or_results = _search_inner(conn, query, max_results, role, say_type, before, after, use_or=True, source=source)
             seen = {r["folder_id"] for r in results}
             for r in or_results:
                 if r["folder_id"] not in seen:
@@ -446,13 +522,19 @@ def _search_inner(
     before: str | None,
     after: str | None,
     use_or: bool,
+    source: str | None = None,
 ) -> list[dict]:
     """Core search logic. Returns list of conversation results."""
     safe_query = _sanitize_fts5_query_or(query) if use_or else _sanitize_fts5_query(query)
 
     # Build filter clauses
-    filters = []
+    filters = ['AND chat_visible(c.folder_id,c.first_user_message,c.project)=1']
     params: list = [safe_query]
+    if source is not None:
+        if source not in {'codex', 'dsh'}:
+            raise ValueError('source must be dsh or codex')
+        filters.append('AND c.source = ?')
+        params.append(source)
 
     if role:
         filters.append("AND m.role = ?")
@@ -477,6 +559,7 @@ def _search_inner(
                    ROW_NUMBER() OVER (PARTITION BY m.folder_id ORDER BY rank) as rn
             FROM messages_fts f
             JOIN messages m ON f.rowid = m.id
+            JOIN conversations c ON c.folder_id=m.folder_id
             WHERE messages_fts MATCH ?
             {filter_sql}
         )
@@ -498,7 +581,7 @@ def _search_inner(
         ).fetchone()
 
         conv_row = conn.execute(
-            "SELECT first_user_message, message_count FROM conversations WHERE folder_id = ?",
+            "SELECT first_user_message, message_count, source, original_id, project, archived FROM conversations WHERE folder_id = ?",
             (folder_id,),
         ).fetchone()
 
@@ -507,6 +590,7 @@ def _search_inner(
                 "folder_id": folder_id,
                 "topic": conv_row[0] or "",
                 "message_count": conv_row[1],
+                "source": conv_row[2], "original_id": conv_row[3], "project": conv_row[4], "archived": bool(conv_row[5]),
                 "excerpt": snippet_row[0] if snippet_row else "",
             })
 
@@ -514,13 +598,18 @@ def _search_inner(
 
 
 
-def recent(n: int = 10, before: str | None = None, after: str | None = None) -> list[dict]:
+def recent(n: int = 10, before: str | None = None, after: str | None = None, source: str | None = None) -> list[dict]:
     """Return the n most recent conversations by indexed last_updated timestamp."""
     conn = _get_read_db()
 
     try:
-        filters = []
+        filters = ['AND chat_visible(folder_id,first_user_message,project)=1']
         params: list = []
+        if source is not None:
+            if source not in {'codex', 'dsh'}:
+                raise ValueError('source must be dsh or codex')
+            filters.append('AND source=?')
+            params.append(source)
         if before is not None:
             filters.append("AND CAST(last_updated AS INTEGER) < ?")
             params.append(_to_epoch_ms(before))
@@ -530,11 +619,11 @@ def recent(n: int = 10, before: str | None = None, after: str | None = None) -> 
         filter_sql = " ".join(filters)
         rows = conn.execute(
         f"""
-        SELECT folder_id, first_user_message, message_count, last_updated
+        SELECT folder_id, first_user_message, message_count, last_updated, source, original_id, project, archived
         FROM conversations
         WHERE last_updated IS NOT NULL
         {filter_sql}
-        ORDER BY last_updated DESC
+        ORDER BY CAST(last_updated AS INTEGER) DESC
         LIMIT ?
         """,
         (*params, n),
@@ -544,6 +633,7 @@ def recent(n: int = 10, before: str | None = None, after: str | None = None) -> 
             "summary": (row[1] or "")[:300],
             "message_count": row[2],
             "updated_at": row[3] or "",
+            "source": row[4], "original_id": row[5], "project": row[6], "archived": bool(row[7]),
         } for row in rows]
     finally:
         conn.close()
@@ -556,7 +646,7 @@ def read_conversation(folder_id: str, offset: int = 0, limit: int = 20, max_char
 
     try:
         total_row = conn.execute(
-            "SELECT message_count FROM conversations WHERE folder_id = ?", (folder_id,)
+            "SELECT message_count, source, original_id, project, archived FROM conversations WHERE folder_id = ? AND chat_visible(folder_id,first_user_message,project)=1", (folder_id,)
         ).fetchone()
         if not total_row:
             return {"error": f"Conversation {folder_id} not found in index."}
@@ -574,8 +664,9 @@ def read_conversation(folder_id: str, offset: int = 0, limit: int = 20, max_char
     finally:
         conn.close()
 
+    metadata = {"source": total_row[1], "original_id": total_row[2], "project": total_row[3], "archived": bool(total_row[4])}
     if not rows:
-        return {"folder_id": folder_id, "total": total, "offset": offset, "messages": []}
+        return {"folder_id": folder_id, "total": total, "offset": offset, "showing": "empty", "messages": [], **metadata}
 
     chars_per_msg = max_chars // len(rows)
 
@@ -597,14 +688,15 @@ def read_conversation(folder_id: str, offset: int = 0, limit: int = 20, max_char
         "total": total,
         "offset": offset,
         "showing": f"{offset}-{offset + len(rows) - 1}",
+        **metadata,
         "messages": messages,
     }
 
 
 def main() -> int:
-    if sys.argv[1:] != ['update-index']:
-        raise SystemExit('Usage: python indexer.py update-index')
-    stats = update_index()
+    if sys.argv[1:] not in [['update-index'], ['update-index', 'codex'], ['update-index', 'dsh']]:
+        raise SystemExit('Usage: python indexer.py update-index [codex|dsh]')
+    stats = update_index(sys.argv[2]) if len(sys.argv) > 2 else update_index()
     print(format_update_stats(stats))
     print(json.dumps(stats))
     return int(bool(stats['failed']) or stats['coverage'] != 'current')

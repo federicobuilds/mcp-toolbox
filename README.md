@@ -10,3 +10,10 @@ Seven local MCP servers for search, career documents, research, and visualizatio
 For the Python servers, use the README or usage guide in the server directory. Reddit Research requires Node.js, `npm ci`, and a compatible Chromium installation. Set `REDDIT_BROWSER_EXECUTABLE` to select an existing browser.
 
 MCP Toolbox source is AGPL-3.0-only. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for third-party attribution and external dependencies.
+
+## Codex and source maintenance
+
+[Codex setup](docs/CODEX.md) includes a portable stdio configuration template.
+[Source synchronization](docs/SOURCE-SYNC.md) records reviewed local source
+hashes, checks drift and restores only approved allowlisted files. CI verifies
+the repository snapshot; local checks against the maintained source are separate.

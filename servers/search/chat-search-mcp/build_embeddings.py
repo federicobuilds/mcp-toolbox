@@ -431,6 +431,7 @@ def DANGEROUS_promote(shadow: Path) -> dict:
     pre_sidecar = Path(str(shadow) + ".pre-promotion-profile.json")
     conn = sqlite3.connect(_uri(live), uri=True, isolation_level=None)
     try:
+        indexer._keep_wal_sidecars(conn)
         sidecar = embedder.index_profile_path(conn)
         conn.execute("ATTACH DATABASE ? AS shadow", (_uri(shadow, "ro"),))
         conn.execute("BEGIN IMMEDIATE")
@@ -506,6 +507,7 @@ def DANGEROUS_rollback(shadow: Path) -> dict:
 
     conn = sqlite3.connect(_uri(Path(manifest["live"])), uri=True, isolation_level=None)
     try:
+        indexer._keep_wal_sidecars(conn)
         conn.execute("ATTACH DATABASE ? AS pre", (_uri(Path(promotion["pre_db"]), "ro"),))
         conn.execute("BEGIN IMMEDIATE")
         try:

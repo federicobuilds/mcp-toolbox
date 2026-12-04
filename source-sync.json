@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "files": [
+    {
+      "target": "servers/search/chat-search-mcp/.gitignore",
+      "source": "chat-search-mcp/.gitignore",
+      "mode": "mirror",
+      "source_sha256": "fbbe20304c433f28fcc8c502200375d575364ed703500faaf4679abe32c51b48",
+      "target_sha256": "fbbe20304c433f28fcc8c502200375d575364ed703500faaf4679abe32c51b48"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/README.md",
+      "source": "chat-search-mcp/README.md",
+      "mode": "reviewed-variant",
+      "source_sha256": "63f8b694ef295ea5eab523a9baaf621bb9599464d1f50ab286af2e4bc21a873e",
+      "target_sha256": "d2484a17be6127c4db757bfdc72c11331ef85b5d95860026e08539a737605980"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/build_embeddings.py",
+      "source": "chat-search-mcp/build_embeddings.py",
+      "mode": "mirror",
+      "source_sha256": "61ac1a07ca78b4f54929438a9e79c63d5e7214ce9a25e593d2841bf21653b165",
+      "target_sha256": "61ac1a07ca78b4f54929438a9e79c63d5e7214ce9a25e593d2841bf21653b165"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/embedder.py",
+      "source": "chat-search-mcp/embedder.py",
+      "mode": "mirror",
+      "source_sha256": "81f132492eefdf960161ecc154ffa843b2e3329ab215a165c3e16f47eb935ee4",
+      "target_sha256": "81f132492eefdf960161ecc154ffa843b2e3329ab215a165c3e16f47eb935ee4"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/indexer.py",
+      "source": "chat-search-mcp/indexer.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "4c45c7210e9db83ff1ea57b49f56b6c1ef71b3cf62421f3badd8b6b87428c1b2",
+      "target_sha256": "bab67a4451f5149fc19df89ff9742c6c72fa1917f589bb16bda9e7c851ee853c"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/pyproject.toml",
+      "source": "chat-search-mcp/pyproject.toml",
+      "mode": "mirror",
+      "source_sha256": "f42950f2ff6b4920caa4ab378984bb2bff98aae458e70187248618b90182f78b",
+      "target_sha256": "f42950f2ff6b4920caa4ab378984bb2bff98aae458e70187248618b90182f78b"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/server.py",
+      "source": "chat-search-mcp/server.py",
+      "mode": "mirror",
+      "source_sha256": "8a2932810fc524dbc826ac10d1a30a0695b8925479d93c9058a18d40f5dbe105",
+      "target_sha256": "8a2932810fc524dbc826ac10d1a30a0695b8925479d93c9058a18d40f5dbe105"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/test_embedder_api.py",
+      "source": "chat-search-mcp/test_embedder_api.py",
+      "mode": "mirror",
+      "source_sha256": "09edf53ab6c5c4dbe00fb04ca84fa32e856c541f432ee77f33f0170d0ae27736",
+      "target_sha256": "09edf53ab6c5c4dbe00fb04ca84fa32e856c541f432ee77f33f0170d0ae27736"
+    },
+    {
+      "target": "servers/search/chat-search-mcp/test_indexer_readonly.py",
+      "source": "chat-search-mcp/test_indexer_readonly.py",
+      "mode": "mirror",
+      "source_sha256": "d2413c702e01ec270c546b031b1cce454019b7245dbeb36fca0d8a2fbd50563b",
+      "target_sha256": "d2413c702e01ec270c546b031b1cce454019b7245dbeb36fca0d8a2fbd50563b"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/build_embeddings.py",
+      "source": "dsh-chat-search-mcp/build_embeddings.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "5a96c49661656a529a5693042f87107c3ba2f855400dc352ae472ad6bfecc515",
+      "target_sha256": "225a216228b72b12e4838db962e1e1f5ac5b744bf4128ba02ae5be4c35f0f764"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/codex_source.py",
+      "source": "dsh-chat-search-mcp/codex_source.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "dba345b37649811bc49b597d4e97f6839162ab2ae9a781e5336553c94c4fcfa0",
+      "target_sha256": "ae819f23cf12f235929f36d458efea960f7ec338a81bc8f110730b4d71946859"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/embedder.py",
+      "source": "dsh-chat-search-mcp/embedder.py",
+      "mode": "mirror",
+      "source_sha256": "679318c9921026e7b0c235659ff2790d086c995cb3959f61ca57825d89bf9f49",
+      "target_sha256": "679318c9921026e7b0c235659ff2790d086c995cb3959f61ca57825d89bf9f49"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/indexer.py",
+      "source": "dsh-chat-search-mcp/indexer.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "bbf854e0873ea15afd0c516aeb0c102109e73e97ab6c3f43ef16b4301b6d4225",
+      "target_sha256": "77ca549d0777183657b59be01425df344e7addec8afd9cbd54b2381a6992851c"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/pyproject.toml",
+      "source": "dsh-chat-search-mcp/pyproject.toml",
+      "mode": "reviewed-variant",
+      "source_sha256": "2537d3698a89fa9a42a2b43929dc22217ec54626a057c343b4f6de5bd115745a",
+      "target_sha256": "fd9c4c87f228e33d10411b4377382042ee66f278bacd58833c919732c9b98e19"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/server.py",
+      "source": "dsh-chat-search-mcp/server.py",
+      "mode": "mirror",
+      "source_sha256": "2c9e60252b5abc900f96725a54a73dbc89ffbd2334c9c1d9b55a0401643add03",
+      "target_sha256": "2c9e60252b5abc900f96725a54a73dbc89ffbd2334c9c1d9b55a0401643add03"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/test_codex_source.py",
+      "source": "dsh-chat-search-mcp/test_codex_source.py",
+      "mode": "mirror",
+      "source_sha256": "0dc7c4e6d9262874a5b1026e9fb41ad37a977c02955e21d1f122ffb0a205076b",
+      "target_sha256": "0dc7c4e6d9262874a5b1026e9fb41ad37a977c02955e21d1f122ffb0a205076b"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/test_embedder_api.py",
+      "source": "dsh-chat-search-mcp/test_embedder_api.py",
+      "mode": "mirror",
+      "source_sha256": "dc4d4a7fe460a171f61d0240f8d597d4c188462363213cd29f5f42dc5551802d",
+      "target_sha256": "dc4d4a7fe460a171f61d0240f8d597d4c188462363213cd29f5f42dc5551802d"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/test_indexer.py",
+      "source": "dsh-chat-search-mcp/test_indexer.py",
+      "mode": "mirror",
+      "source_sha256": "5e11685b04d13dd5219f4c86f57014f0531326ff491ae151f98edf93841a5200",
+      "target_sha256": "5e11685b04d13dd5219f4c86f57014f0531326ff491ae151f98edf93841a5200"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/uv.lock",
+      "source": "dsh-chat-search-mcp/uv.lock",
+      "mode": "mirror",
+      "source_sha256": "cdb9ddbf41b66780d69f8fa13abef33b42ed4ea41c403330cd8ce62e3e78f70c",
+      "target_sha256": "cdb9ddbf41b66780d69f8fa13abef33b42ed4ea41c403330cd8ce62e3e78f70c"
+    },
+    {
+      "target": "servers/career/resume-search/.gitignore",
+      "source": "resume-search/.gitignore",
+      "mode": "mirror",
+      "source_sha256": "fbbe20304c433f28fcc8c502200375d575364ed703500faaf4679abe32c51b48",
+      "target_sha256": "fbbe20304c433f28fcc8c502200375d575364ed703500faaf4679abe32c51b48"
+    },
+    {
+      "target": "servers/career/resume-search/build_embeddings.py",
+      "source": "resume-search/build_embeddings.py",
+      "mode": "mirror",
+      "source_sha256": "84ab83845d4bf878768ed12096b451f22bf9ab4099e4fd69a0476642ecf69d4c",
+      "target_sha256": "84ab83845d4bf878768ed12096b451f22bf9ab4099e4fd69a0476642ecf69d4c"
+    },
+    {
+      "target": "servers/career/resume-search/embedder.py",
+      "source": "resume-search/embedder.py",
+      "mode": "mirror",
+      "source_sha256": "c6411370c6ba1ba91e346495b21553084ab7acac83b7f2639c2964ebbb6b6a2d",
+      "target_sha256": "c6411370c6ba1ba91e346495b21553084ab7acac83b7f2639c2964ebbb6b6a2d"
+    },
+    {
+      "target": "servers/career/resume-search/indexer.py",
+      "source": "resume-search/indexer.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "69d0817ba621adfc31860e4ccb5bcd2619886436ae4bbbfba24738edb78c65b1",
+      "target_sha256": "a5b4ed40eae5d88c62428801aa2deab6bf879b093a52692925372ed402dffaee"
+    },
+    {
+      "target": "servers/career/resume-search/pyproject.toml",
+      "source": "resume-search/pyproject.toml",
+      "mode": "mirror",
+      "source_sha256": "b4b97f0f931214edff0f331b16475e1ee694645af741eb8d5f37312a2b8198f3",
+      "target_sha256": "b4b97f0f931214edff0f331b16475e1ee694645af741eb8d5f37312a2b8198f3"
+    },
+    {
+      "target": "servers/career/resume-search/server.py",
+      "source": "resume-search/server.py",
+      "mode": "mirror",
+      "source_sha256": "2a7ffe8d5ff99b9023894e443cbafc5ca9474499b2ca1791d5dcff0677924128",
+      "target_sha256": "2a7ffe8d5ff99b9023894e443cbafc5ca9474499b2ca1791d5dcff0677924128"
+    },
+    {
+      "target": "servers/career/ats-mcp/README.md",
+      "source": "JobApply-MCP-Server/README.md",
+      "mode": "mirror",
+      "source_sha256": "033a3f3c24786825c44d1e10c5adcca4ef6c3c0062846a962c10d3b3aac52d63",
+      "target_sha256": "033a3f3c24786825c44d1e10c5adcca4ef6c3c0062846a962c10d3b3aac52d63"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/__init__.py",
+      "source": "JobApply-MCP-Server/ats/__init__.py",
+      "mode": "mirror",
+      "source_sha256": "ced26b4f25fe65a13d1532847c71cba94838494e6fd5503d4c6eced0db5df217",
+      "target_sha256": "ced26b4f25fe65a13d1532847c71cba94838494e6fd5503d4c6eced0db5df217"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/checks.py",
+      "source": "JobApply-MCP-Server/ats/checks.py",
+      "mode": "mirror",
+      "source_sha256": "fd590109b56b5c03e6822c4a5c41ee892d9ed0449182ede8e4ef8202843f42ef",
+      "target_sha256": "fd590109b56b5c03e6822c4a5c41ee892d9ed0449182ede8e4ef8202843f42ef"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/matching.py",
+      "source": "JobApply-MCP-Server/ats/matching.py",
+      "mode": "mirror",
+      "source_sha256": "4f525d4b6740ba9d007eca306e8fdb877b4a4fa20f68424a29ee0bae7e24c184",
+      "target_sha256": "4f525d4b6740ba9d007eca306e8fdb877b4a4fa20f68424a29ee0bae7e24c184"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/parsing.py",
+      "source": "JobApply-MCP-Server/ats/parsing.py",
+      "mode": "mirror",
+      "source_sha256": "4b1e066bfe86a007ba7636a3cff2164160f5b72c3276a419a2132eee754acbe3",
+      "target_sha256": "4b1e066bfe86a007ba7636a3cff2164160f5b72c3276a419a2132eee754acbe3"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/report.py",
+      "source": "JobApply-MCP-Server/ats/report.py",
+      "mode": "mirror",
+      "source_sha256": "871cb868df7db4b2303890d269f694c706f40d70ca3ceace8d555cf978b910f7",
+      "target_sha256": "871cb868df7db4b2303890d269f694c706f40d70ca3ceace8d555cf978b910f7"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/scoring.py",
+      "source": "JobApply-MCP-Server/ats/scoring.py",
+      "mode": "mirror",
+      "source_sha256": "ec28232cb396e080fdd009e3addc3bb0acf58d019430e7c29d14d6cf3d630d56",
+      "target_sha256": "ec28232cb396e080fdd009e3addc3bb0acf58d019430e7c29d14d6cf3d630d56"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/taxonomy.py",
+      "source": "JobApply-MCP-Server/ats/taxonomy.py",
+      "mode": "mirror",
+      "source_sha256": "1035a8afb4c57676fb557b45c094a32e1d2cfe3a6b29a45505e01ddda195d16d",
+      "target_sha256": "1035a8afb4c57676fb557b45c094a32e1d2cfe3a6b29a45505e01ddda195d16d"
+    },
+    {
+      "target": "servers/career/ats-mcp/ats/textutils.py",
+      "source": "JobApply-MCP-Server/ats/textutils.py",
+      "mode": "mirror",
+      "source_sha256": "057d43be46fb83ebbf8903be46e6ab6476d45f7e90372704a5456a2ccd8549e8",
+      "target_sha256": "057d43be46fb83ebbf8903be46e6ab6476d45f7e90372704a5456a2ccd8549e8"
+    },
+    {
+      "target": "servers/career/ats-mcp/main.py",
+      "source": "JobApply-MCP-Server/main.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "9caa179cad14243b81e73ac358cdc278b9054faf7bea9d4c9dd4c932124f13de",
+      "target_sha256": "035ffe0c6ec125f180676fe9589818259fc59854ccbe7e7bd911c1293069c190"
+    },
+    {
+      "target": "servers/career/ats-mcp/pyproject.toml",
+      "source": "JobApply-MCP-Server/pyproject.toml",
+      "mode": "mirror",
+      "source_sha256": "6d58fa8206be09b11276349f2a3762132b0641112de46e4b58249a2e23d88b78",
+      "target_sha256": "6d58fa8206be09b11276349f2a3762132b0641112de46e4b58249a2e23d88b78"
+    },
+    {
+      "target": "servers/career/ats-mcp/requirements.txt",
+      "source": "JobApply-MCP-Server/requirements.txt",
+      "mode": "mirror",
+      "source_sha256": "c75382bbe8a948a7291e50719219ecb38756aeb9684c9390fc8765ffd2142264",
+      "target_sha256": "c75382bbe8a948a7291e50719219ecb38756aeb9684c9390fc8765ffd2142264"
+    },
+    {
+      "target": "servers/career/ats-mcp/uv.lock",
+      "source": "JobApply-MCP-Server/uv.lock",
+      "mode": "mirror",
+      "source_sha256": "c21f2319984251c58e63096debe8ff842340d5ebf912bd0a32694aaad21d541f",
+      "target_sha256": "c21f2319984251c58e63096debe8ff842340d5ebf912bd0a32694aaad21d541f"
+    },
+    {
+      "target": "servers/career/resumake-mcp/.gitignore",
+      "source": "Resumake-MCP-Server/.gitignore",
+      "mode": "mirror",
+      "source_sha256": "7b1da4bf33bae9d1f44e73c55523bf5eed31a10e2eada99e634db91035fc4f9c",
+      "target_sha256": "7b1da4bf33bae9d1f44e73c55523bf5eed31a10e2eada99e634db91035fc4f9c"
+    },
+    {
+      "target": "servers/career/resumake-mcp/README.md",
+      "source": "Resumake-MCP-Server/README.md",
+      "mode": "reviewed-variant",
+      "source_sha256": "3786d4fece6c4ae3659cac711aa2d78743acd4dcf622c76083b8a494fa848427",
+      "target_sha256": "c40abbfe2c67c5cb4fef673b4a22d40dedcadc0041d1a37bded78e626d999d09"
+    },
+    {
+      "target": "servers/career/resumake-mcp/compiler.py",
+      "source": "Resumake-MCP-Server/compiler.py",
+      "mode": "mirror",
+      "source_sha256": "aa8225975c1944d08a16a3d34738c3c96a5a82acc26316515a1838e8062c8ae6",
+      "target_sha256": "aa8225975c1944d08a16a3d34738c3c96a5a82acc26316515a1838e8062c8ae6"
+    },
+    {
+      "target": "servers/career/resumake-mcp/main.py",
+      "source": "Resumake-MCP-Server/main.py",
+      "mode": "reviewed-variant",
+      "source_sha256": "d582154e10f4d68aa94ad1709bf88748ebf08ec3c6f9184179a0a74f90d07cd9",
+      "target_sha256": "723c5fbc348d769adfb9cbcba83a02d205652287fca01486ca13b7c52834ac5c"
+    },
+    {
+      "target": "servers/career/resumake-mcp/requirements.txt",
+      "source": "Resumake-MCP-Server/requirements.txt",
+      "mode": "mirror",
+      "source_sha256": "2f9faf26473cebb695209f13a01558f85dad811c3b9efd31fd3bb884a8ac3777",
+      "target_sha256": "2f9faf26473cebb695209f13a01558f85dad811c3b9efd31fd3bb884a8ac3777"
+    },
+    {
+      "target": "servers/career/resumake-mcp/schema/json_resume.json",
+      "source": "Resumake-MCP-Server/schema/json_resume.json",
+      "mode": "mirror",
+      "source_sha256": "9a7503d85b4589548fc72b85b23f30a8bd199f25de5278cefaf4aedf9f2dee3b",
+      "target_sha256": "9a7503d85b4589548fc72b85b23f30a8bd199f25de5278cefaf4aedf9f2dee3b"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/__init__.py",
+      "source": "Resumake-MCP-Server/templates/__init__.py",
+      "mode": "mirror",
+      "source_sha256": "d3af7fe3d0a867682ab89c3b93a83922c409f4e8edd51a67cc9ff0b66eb3a98d",
+      "target_sha256": "d3af7fe3d0a867682ab89c3b93a83922c409f4e8edd51a67cc9ff0b66eb3a98d"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/base.py",
+      "source": "Resumake-MCP-Server/templates/base.py",
+      "mode": "mirror",
+      "source_sha256": "9bbabdaca5e28c4795e9afe36d07c3ea69f202df19b9d8edef4f1a57499e6ec6",
+      "target_sha256": "9bbabdaca5e28c4795e9afe36d07c3ea69f202df19b9d8edef4f1a57499e6ec6"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template1.py",
+      "source": "Resumake-MCP-Server/templates/template1.py",
+      "mode": "mirror",
+      "source_sha256": "502c56a10168eeef2301f516e83f6a63153cb12a940c0fe9229c59ba1b040994",
+      "target_sha256": "502c56a10168eeef2301f516e83f6a63153cb12a940c0fe9229c59ba1b040994"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template2.py",
+      "source": "Resumake-MCP-Server/templates/template2.py",
+      "mode": "mirror",
+      "source_sha256": "7cf6827d74550ce56b8c79080b9dc2c01277351fec46a83e02921ec78fde54f4",
+      "target_sha256": "7cf6827d74550ce56b8c79080b9dc2c01277351fec46a83e02921ec78fde54f4"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template3.py",
+      "source": "Resumake-MCP-Server/templates/template3.py",
+      "mode": "mirror",
+      "source_sha256": "8e7c654665a1f4ad19dc0b1ad0a8766199ad3205010026ca4ef39ace18a29719",
+      "target_sha256": "8e7c654665a1f4ad19dc0b1ad0a8766199ad3205010026ca4ef39ace18a29719"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template4.py",
+      "source": "Resumake-MCP-Server/templates/template4.py",
+      "mode": "mirror",
+      "source_sha256": "4d569de7390c88b3d96171311ffb8008c5f53484945cb0f01b0ddce85d1c90e5",
+      "target_sha256": "4d569de7390c88b3d96171311ffb8008c5f53484945cb0f01b0ddce85d1c90e5"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template5.py",
+      "source": "Resumake-MCP-Server/templates/template5.py",
+      "mode": "mirror",
+      "source_sha256": "3dd019adf30bf95734907334ecf74e837e966ccdd407af064f40da9836fe89e3",
+      "target_sha256": "3dd019adf30bf95734907334ecf74e837e966ccdd407af064f40da9836fe89e3"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template6.py",
+      "source": "Resumake-MCP-Server/templates/template6.py",
+      "mode": "mirror",
+      "source_sha256": "7fe17eb22fd473926bf4f093a66de11298490445a79a2008c3816d8454af65d6",
+      "target_sha256": "7fe17eb22fd473926bf4f093a66de11298490445a79a2008c3816d8454af65d6"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template7.py",
+      "source": "Resumake-MCP-Server/templates/template7.py",
+      "mode": "mirror",
+      "source_sha256": "9b73c6cd6d15143b638061a61fbeee05dd479368b1e18f41b18788db83361a94",
+      "target_sha256": "9b73c6cd6d15143b638061a61fbeee05dd479368b1e18f41b18788db83361a94"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template8.py",
+      "source": "Resumake-MCP-Server/templates/template8.py",
+      "mode": "mirror",
+      "source_sha256": "6f14175c73c6e5a5c0633e449b88c382319f179f257b0d0e905a22114fa3b93f",
+      "target_sha256": "6f14175c73c6e5a5c0633e449b88c382319f179f257b0d0e905a22114fa3b93f"
+    },
+    {
+      "target": "servers/career/resumake-mcp/templates/template9.py",
+      "source": "Resumake-MCP-Server/templates/template9.py",
+      "mode": "mirror",
+      "source_sha256": "e45bd2b0b849951553002e17cba9b433e8931917f31b50061ef896eea27b3b3e",
+      "target_sha256": "e45bd2b0b849951553002e17cba9b433e8931917f31b50061ef896eea27b3b3e"
+    },
+    {
+      "target": "servers/career/resumake-mcp/validator.py",
+      "source": "Resumake-MCP-Server/validator.py",
+      "mode": "mirror",
+      "source_sha256": "04e21fbf78d9d417ca2a5aa80829cd63c7907ddff875fbdcebbb8358e918e82a",
+      "target_sha256": "04e21fbf78d9d417ca2a5aa80829cd63c7907ddff875fbdcebbb8358e918e82a"
+    },
+    {
+      "target": "servers/visualization/visualize-mcp/USAGE.md",
+      "source": "visualize-mcp/USAGE.md",
+      "mode": "mirror",
+      "source_sha256": "f2d4a141a91d3185096c5640fe7e8534d6c549bbe0230f438794c58c77480907",
+      "target_sha256": "f2d4a141a91d3185096c5640fe7e8534d6c549bbe0230f438794c58c77480907"
+    },
+    {
+      "target": "servers/visualization/visualize-mcp/pyproject.toml",
+      "source": "visualize-mcp/pyproject.toml",
+      "mode": "mirror",
+      "source_sha256": "c9dc7fc5a4aa1f8eeb18fd1d9acd3452e43d421ca8fe3927a5a36a9a60a3950f",
+      "target_sha256": "c9dc7fc5a4aa1f8eeb18fd1d9acd3452e43d421ca8fe3927a5a36a9a60a3950f"
+    },
+    {
+      "target": "servers/visualization/visualize-mcp/server.py",
+      "source": "visualize-mcp/server.py",
+      "mode": "mirror",
+      "source_sha256": "c4b19b25c25ee73aa7c3564d62a20e3e31c106809cca9191b2fb1756a1b00bc0",
+      "target_sha256": "c4b19b25c25ee73aa7c3564d62a20e3e31c106809cca9191b2fb1756a1b00bc0"
+    },
+    {
+      "target": "servers/visualization/visualize-mcp/test_tools.py",
+      "source": "visualize-mcp/test_tools.py",
+      "mode": "mirror",
+      "source_sha256": "6cae73c732d03a5ec37ea4536558554b6488487d7deed2d42313150d08c3c679",
+      "target_sha256": "6cae73c732d03a5ec37ea4536558554b6488487d7deed2d42313150d08c3c679"
+    },
+    {
+      "target": "servers/visualization/visualize-mcp/uv.lock",
+      "source": "visualize-mcp/uv.lock",
+      "mode": "mirror",
+      "source_sha256": "1f91ce6475290ab6232c2342777dfadf23f1baf7b28091c9b212cdfcd6ec5a14",
+      "target_sha256": "1f91ce6475290ab6232c2342777dfadf23f1baf7b28091c9b212cdfcd6ec5a14"
+    },
+    {
+      "target": "servers/research/reddit-research/fixture.html",
+      "source": "reddit-research/fixture.html",
+      "mode": "mirror",
+      "source_sha256": "12aacc2852e89f911e28796426f6b69a115f10a04f3c4bd708c84a1b6847a024",
+      "target_sha256": "12aacc2852e89f911e28796426f6b69a115f10a04f3c4bd708c84a1b6847a024"
+    },
+    {
+      "target": "servers/research/reddit-research/package-lock.json",
+      "source": "reddit-research/package-lock.json",
+      "mode": "mirror",
+      "source_sha256": "ce41f8e8524202ac19edd1270ab600d166c264b1ccda1802848be4f9cffc7428",
+      "target_sha256": "ce41f8e8524202ac19edd1270ab600d166c264b1ccda1802848be4f9cffc7428"
+    },
+    {
+      "target": "servers/research/reddit-research/package.json",
+      "source": "reddit-research/package.json",
+      "mode": "mirror",
+      "source_sha256": "627e77dc6d7ce21a29e1a4aa598d3e824fb68e56cbe57c9cc9e3f5692e30e43e",
+      "target_sha256": "627e77dc6d7ce21a29e1a4aa598d3e824fb68e56cbe57c9cc9e3f5692e30e43e"
+    },
+    {
+      "target": "servers/research/reddit-research/server.mjs",
+      "source": "reddit-research/server.mjs",
+      "mode": "reviewed-variant",
+      "source_sha256": "1af8ea86dab9aa6b0d7466ffaa5f460db595b069024f39edfce8107e1604ab18",
+      "target_sha256": "fcb71b8373e4be36048afa349ad14c4765d754efd38856caa40b853493f0f2e2"
+    },
+    {
+      "target": "servers/research/reddit-research/test_server.mjs",
+      "source": "reddit-research/test_server.mjs",
+      "mode": "reviewed-variant",
+      "source_sha256": "567729bfe397323017f971c846f29e6213007f41fdb3211bf13a2eedefe6617f",
+      "target_sha256": "372eb39f4c7bf395476fd7023b05e11c269620c6f235f45e6173a49951fe3974"
+    },
+    {
+      "target": "servers/search/dsh-chat-search-mcp/promote_codex.py",
+      "source": "dsh-chat-search-mcp/promote_codex.py",
+      "mode": "mirror",
+      "source_sha256": "94ad281ad7ceb192eeee1cec171c12fa5cdd193c89b5d11294bfed519f858a17",
+      "target_sha256": "94ad281ad7ceb192eeee1cec171c12fa5cdd193c89b5d11294bfed519f858a17"
+    }
+  ]
+}

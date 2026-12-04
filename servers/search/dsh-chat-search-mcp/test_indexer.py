@@ -10,7 +10,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-with patch.dict(os.environ, {'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
+with patch.dict(os.environ, {'CHAT_SEARCH_CODEX_ENABLED': '0', 'CHAT_SEARCH_EMBED_INDEX_PROFILE': '/nonexistent/synthetic-profile.json', 'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
                             'DSH_SESSIONS_DIR': '/nonexistent/synthetic-sessions'}):
     import indexer
     import server
@@ -387,7 +387,7 @@ class RefreshTests(unittest.TestCase):
                 script = ("import indexer, json, sys; "
                           f"indexer.update_index = lambda: json.loads({json.dumps(json.dumps(stats))}); "
                           "sys.argv = ['indexer.py', 'update-index']; sys.exit(indexer.main())")
-                env = {**os.environ, 'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
+                env = {**os.environ, 'CHAT_SEARCH_CODEX_ENABLED': '0', 'DSH_CHAT_INDEX_DB': '/nonexistent/synthetic-index.db',
                        'DSH_SESSIONS_DIR': '/nonexistent/synthetic-sessions', 'PYTHONDONTWRITEBYTECODE': '1'}
                 result = subprocess.run([sys.executable, '-c', script], text=True, capture_output=True, env=env)
                 self.assertEqual(result.returncode, status, result.stderr)
@@ -403,7 +403,7 @@ class RefreshTests(unittest.TestCase):
             log = root / 'sessions' / 'project' / 'session' / 'session.v4.jsonl.zstd'
             log.parent.mkdir(parents=True)
             log.write_bytes(b'invalid synthetic frame')
-            env = {**os.environ, 'DSH_CHAT_INDEX_DB': str(root / 'index.db'),
+            env = {**os.environ, 'CHAT_SEARCH_CODEX_ENABLED': '0', 'DSH_CHAT_INDEX_DB': str(root / 'index.db'),
                    'DSH_SESSIONS_DIR': str(root / 'sessions'), 'PYTHONDONTWRITEBYTECODE': '1'}
             result = subprocess.run([sys.executable, 'indexer.py', 'update-index'], text=True, capture_output=True, env=env)
             self.assertEqual(result.returncode, 1, result.stderr)

@@ -285,7 +285,7 @@ def remove_folder_embeddings(conn: sqlite3.Connection, folder_id: str) -> None:
     conn.execute("DELETE FROM embeddings WHERE folder_id = ?", (folder_id,))
 
 
-def semantic_search(conn: sqlite3.Connection, query: str, max_results: int = 5) -> list[dict]:
+def semantic_search(conn: sqlite3.Connection, query: str, max_results: int = 5, eligible_folders: set[str] | None = None) -> list[dict]:
     """Search by vector similarity. Returns conversations ranked by cosine similarity.
 
     Embeds the query, computes cosine similarity against all stored embeddings,
@@ -315,6 +315,8 @@ def semantic_search(conn: sqlite3.Connection, query: str, max_results: int = 5) 
         while rows := cursor.fetchmany(BATCH_SIZE):
             matrix = np.stack([_blob_to_vec(r[2]) for r in rows])
             for sim, (msg_id, folder_id, _) in zip(matrix @ query_vec, rows):
+                if eligible_folders is not None and folder_id not in eligible_folders:
+                    continue
                 if folder_id not in folder_best or sim > folder_best[folder_id][0]:
                     folder_best[folder_id] = (float(sim), msg_id)
         ranked = sorted(folder_best.items(), key=lambda x: x[1][0], reverse=True)[:max_results]

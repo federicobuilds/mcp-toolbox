@@ -1,0 +1,29 @@
+# Merge selected entries into your Codex config.toml after editing paths.
+
+[mcp_servers.kilo_chat_search]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/search/chat-search-mcp", "run", "python", "server.py"]
+
+[mcp_servers.dsh_chat_search]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/search/dsh-chat-search-mcp", "run", "python", "server.py"]
+
+[mcp_servers.resume_search]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/career/resume-search", "run", "python", "server.py"]
+
+[mcp_servers.ats]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/career/ats-mcp", "run", "python", "main.py"]
+
+[mcp_servers.resumake]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/career/resumake-mcp", "run", "--with-requirements", "requirements.txt", "python", "main.py"]
+
+[mcp_servers.visualize]
+command = "uv"
+args = ["--directory", "/absolute/path/to/mcp-toolbox/servers/visualization/visualize-mcp", "run", "python", "server.py"]
+
+[mcp_servers.reddit_research]
+command = "node"
+args = ["/absolute/path/to/mcp-toolbox/servers/research/reddit-research/server.mjs"]
